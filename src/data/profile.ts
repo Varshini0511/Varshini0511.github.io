@@ -219,7 +219,7 @@ export const profile = {
         { name: "Provider fallback chains", projects: ["travel-planner", "ai-news-agent", "ayvabot", "inference-router"] },
         { name: "Cost-aware model routing", projects: ["inference-router", "ayvabot"] },
         { name: "Confidence cascade · log-probs", projects: ["inference-router"] },
-        { name: "Streaming · SSE", projects: ["inference-router", "docexplainer", "github-agent"] },
+        { name: "Streaming · SSE", projects: ["advishopping", "inference-router", "docexplainer", "github-agent"] },
         { name: "Structured outputs · JSON schema", projects: ["advishopping", "github-agent", "ai-news-agent", "expense-tracker"] },
       ],
     },
@@ -228,7 +228,7 @@ export const profile = {
       icon: "evaluation",
       items: [
         { name: "Golden datasets", projects: ["nimbuspay", "github-agent"] },
-        { name: "LLM-as-judge", projects: ["nimbuspay", "travel-planner", "github-agent"] },
+        { name: "LLM-as-judge", projects: ["advishopping", "nimbuspay", "travel-planner", "github-agent"] },
         { name: "DeepEval", projects: ["nimbuspay"] },
         { name: "precision@k · recall@k · NDCG@k", projects: ["advishopping"] },
         { name: "F1 · ROC-AUC", projects: ["inference-router"] },
@@ -701,7 +701,7 @@ export const profile = {
       demoNote:
         "Hosted on Render's free tier — the first load can take up to a minute while the server wakes and loads the models.",
       stack: ["Next.js 15", "TypeScript", "Supabase", "pgvector", "Transformers.js", "CLIP", "Groq", "Tailwind"],
-      tags: ["Vector Search", "RAG", "Agents", "Multimodal", "Full-Stack"],
+      tags: ["Vector Search", "RAG", "Agents", "Multimodal", "Evaluation", "Full-Stack"],
       diagram: advishoppingPipeline as DiagramSpec,
       capabilities: [
         {
@@ -732,10 +732,11 @@ export const profile = {
           name: "Voice Shopping Assistant",
           hook: "A tool-calling agent that takes real actions",
           detail:
-            "A conversational agent wired to the catalogue through eight typed tools — search, inspect a product, add to and remove from the cart, wishlist, save for later, and read either list. The model never touches the database: it emits a structured request, the server validates and executes it, and a code-level grounding check means the agent can't invent a product or a price. Speech-to-text in and speech synthesis out make it hands-free.",
+            "A conversational agent wired to the catalogue through eight typed tools — search, inspect a product, add to and remove from the cart, wishlist, save for later, and read either list. The model never touches the database: it emits a structured request, the server validates and executes it, and a code-level grounding check means the agent can't invent a product or a price. Because a request can take several reasoning passes, its progress streams to the UI over Server-Sent Events — each step appears live — while the final reply is still grounding-checked server-side before it is sent. Speech-to-text in and speech synthesis out make it hands-free.",
           points: [
             "Eight typed tools; the server, not the model, performs every database write",
             "Grounding check rejects any product or price the catalogue didn't return",
+            "Progress streamed over SSE — steps shown live, but only after the final reply passes the guardrail",
             "Multi-turn memory, so follow-ups resolve against earlier turns",
             "Browser speech recognition and synthesis; feature-flagged for small hosts",
           ],
@@ -767,7 +768,12 @@ export const profile = {
         },
         {
           title: "Proving it works",
-          body: "An evaluation harness (npm run evaluate) scores four strategies — keyword only, semantic only, hybrid, and hybrid plus reranking — against 20 labelled queries using precision@k, recall@k and NDCG@k. The measured result is candid: keyword-only reaches 58% NDCG@5 because it returns nothing for meaning-based queries, while semantic, hybrid and reranked all land at 99%. On a catalogue of about 32 products semantic search alone saturates the benchmark, so the gain from fusion and reranking is small here and would only show on a larger, noisier corpus. The harness is what makes that statement provable, and it justified switching the reranker off on the small production host, where +0.3% NDCG was not worth about 80 MB.",
+          body: "An evaluation harness (npm run evaluate) scores four strategies — keyword only, semantic only, hybrid, and hybrid plus reranking — against 20 labelled queries using precision@k, recall@k and NDCG@k. The measured result is candid: keyword-only reaches 58% NDCG@5 because it returns nothing for meaning-based queries, while semantic, hybrid and reranked all land at 99%. Across a catalogue of 164 products with clean, well-separated queries semantic search alone saturates the benchmark, so the gain from fusion and reranking is small here and would only show on a larger, noisier corpus with more ambiguous queries. The harness is what makes that statement provable, and it justified switching the reranker off on the small production host, where +0.3% NDCG was not worth about 80 MB.",
+          points: [],
+        },
+        {
+          title: "Grading the generated answer, not just the ranking",
+          body: "Precision and NDCG measure whether the right products were retrieved, but the assistant also writes a free-text recommendation, and there is no formula for whether a paragraph is good. A second harness (npm run evaluate:generation) uses an LLM as the grader: for each query it runs the real pipeline, generates the summary, then asks a separate judge model to score it one-to-five on faithfulness (is every product and price it mentions actually in what was retrieved?), relevance and helpfulness. The judge runs at temperature zero and must write its reasoning before the scores, and the judge model is configurable so it need not be the same family that wrote the answer — grading yourself inflates the grade. It is the quality-tracking complement to the runtime grounding guardrail: the judge measures how good an answer is over a fixed query set, while the guardrail deterministically blocks an ungrounded price in production.",
           points: [],
         },
         {
