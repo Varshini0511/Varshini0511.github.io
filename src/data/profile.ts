@@ -651,6 +651,7 @@ export const profile = {
         "Fingerprints every tool definition and warns when a server quietly changes one between sessions, a known MCP attack",
         "Exports a signed evidence bundle (logs, witness, public key and a signed manifest) that anyone can verify",
         "A one-file Python writer with the same format, used by AyvaBot to record every tool its agents run",
+        "Proven in front of a real agent: my GitHub Agent's MCP server runs behind custody proxy via a single env var, so all 22 GitHub tools are recorded in the signed ledger with the agent left unchanged",
         "49 tests on Windows and Linux CI, including end-to-end runs through the real proxy and Python ↔ .NET interop",
       ],
       deepDive: [
@@ -685,6 +686,11 @@ export const profile = {
           points: [],
         },
         {
+          title: "Recording a real agent, end to end",
+          body: "To show the proxy works in front of a real agent and not just a test client, I put it in front of my GitHub Agent — a Python MCP server exposing 22 GitHub tools to a LangGraph supervisor. A single environment variable launches that server behind custody proxy instead of directly, so the agent's code is unchanged yet every tool call it makes is recorded in the signed, hash-chained ledger — whether the call is driven by a script or by the model from the web UI. Running it read-only, custody verify reports the session intact; change one argument in the recorded log — make it read secrets.env instead of README.md — and verify names the exact line. It ships as a small demo kit in the agent's own repo, off by default so production is untouched.",
+          points: [],
+        },
+        {
           title: "Known gaps, stated",
           body: "Someone holding the private key can forge a whole new log; the key sits in the user profile, and moving it to Azure Key Vault or a TPM is the next step. The witness is on the same machine by default, which raises the bar but is not independent storage. Rules match tool names, not argument values. And a proxy only sees what passes through it: in my own testing Claude Code used its built-in file tool and skipped the proxy entirely, so those tools have to be turned off, or recorded through Claude Code's hooks, which is planned next.",
           points: [],
@@ -696,6 +702,7 @@ export const profile = {
         "From demo/workspace, start Claude Code with ../claude-mcp.json, ask it to write and then rename a file, approve the write with custody approve and watch the rename get blocked",
         "custody show — the session as a table: what ran, what was blocked and who approved",
         "custody bench --calls 1000 — measure the added latency on your own machine",
+        "From the GitHub Agent repo, set CUSTODY_CMD and run the custody_demo driver, then edit one line of the recorded log — custody verify names it",
         "dotnet test — the 49-test suite",
       ],
       learnings: [
@@ -871,6 +878,7 @@ export const profile = {
         "Guardrails: secret and PII redaction both ways, and prompt-injection quarantine of tool output",
         "DevOps pair returns structured reports; every evidence quote is tagged [verified] or [UNVERIFIED] against the real tool output",
         "A signed CI webhook lets a failed build trigger triage on its own; HTTP/SSE API alongside the web UI",
+        "Optional tamper-evident recording: one env var launches the MCP server behind AgentCustody, so every tool call lands in a signed, hash-chained ledger that fails verification if edited",
         "100+ offline tests, including the real agent graph driven by a scripted fake model",
       ],
       deepDive: [
