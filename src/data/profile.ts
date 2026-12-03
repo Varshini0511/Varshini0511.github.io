@@ -128,7 +128,7 @@ export const profile = {
     },
   ],
 
-  /** The four projects on the home page, each with three numbers from its own case study. */
+  /** The featured projects on the home page, each with three numbers from its own case study. */
   selectedWork: [
     {
       id: "agentcustody",
@@ -158,12 +158,30 @@ export const profile = {
       ],
     },
     {
+      id: "travel-planner",
+      focus: "Multi-agent · Reflection",
+      proof: [
+        { v: "4", l: "specialist subagents, fan-out / fan-in" },
+        { v: "HITL", l: "pause to approve or edit the plan" },
+        { v: "2", l: "LLM providers with graceful fallback" },
+      ],
+    },
+    {
       id: "inference-router",
       focus: "Inference · Cost",
       proof: [
         { v: "3", l: "interchangeable routers, one interface" },
         { v: "54", l: "tests and CI, no GPU needed" },
         { v: "~9.4k", l: "requests/day break-even, stated" },
+      ],
+    },
+    {
+      id: "nimbuspay",
+      focus: "Safety · Observability",
+      proof: [
+        { v: "6", l: "typed tools, scoped to the signed-in customer" },
+        { v: "3", l: "layers of output guardrails" },
+        { v: "HITL", l: "approval on state-changing actions" },
       ],
     },
   ],
