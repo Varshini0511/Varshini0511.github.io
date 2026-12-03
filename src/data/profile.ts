@@ -162,7 +162,7 @@ export const profile = {
       focus: "Inference · Cost",
       proof: [
         { v: "3", l: "interchangeable routers, one interface" },
-        { v: "46", l: "tests and CI, no GPU needed" },
+        { v: "54", l: "tests and CI, no GPU needed" },
         { v: "~9.4k", l: "requests/day break-even, stated" },
       ],
     },
@@ -842,7 +842,7 @@ export const profile = {
         "Streaming over SSE, a paraphrase-aware semantic cache, token-bucket rate limiting and per-tenant thresholds",
         "Prometheus metrics by tier: requests, cost, tokens, latency, escalations, cache hits and rate-limits",
         "A cost report that leads with break-even volume and a volume × price sensitivity table, not one flattering number",
-        "46 tests and CI; runs with no GPU and no API keys through deterministic, capability-driven mock backends",
+        "54 tests and CI; runs with no GPU and no API keys through deterministic, capability-driven mock backends",
       ],
       deepDive: [
         {
