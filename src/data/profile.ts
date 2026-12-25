@@ -27,7 +27,7 @@ import {
 export const profile = {
   name: "Varchini Devi K",
   title: "Senior Software Engineer",
-  /** Feb 2018 → present. Update the résumé to match; it still says 7+. */
+  /** Feb 2018 → present. */
   yearsExperience: "8+",
   currentRole: "Senior Software Engineer",
   currentCompany: "Exterro R&D",
@@ -35,7 +35,7 @@ export const profile = {
   headline: ["Eight years of enterprise rigour,", "now applied to AI."],
   /** Two sentences under the headline: the career, then the AI work. */
   tagline:
-    "I'm a Senior Software Engineer at Exterro, building digital forensics software in C#, .NET 8 and Azure, after earlier platforms for Halliburton, HP and Travelers. In 2026 I have built ten AI systems — RAG, multi-agent orchestration, MCP, evaluation — and engineered them the way production software has to be: bounded, observable and measured.",
+    "I'm a Senior Software Engineer at Exterro, building digital forensics software in C#, .NET 8 and Azure, after earlier platforms for Halliburton, HP and Travelers. In 2026 I have built eleven AI systems — RAG, multi-agent orchestration, MCP, evaluation, a tamper-evident audit trail for agent actions — and engineered them the way production software has to be: bounded, observable and measured.",
   /** Short form for meta descriptions and link previews. */
   summary:
     "Senior Software Engineer with 8+ years on secure .NET and Azure platforms for digital forensics, energy and insurance, now building production-grade AI systems: RAG, tool-calling agents, MCP, evaluation and guardrails.",
